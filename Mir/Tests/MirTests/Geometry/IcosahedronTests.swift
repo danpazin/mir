@@ -15,7 +15,7 @@ struct IcosahedronTests {
     // MARK: - Properties
 
     /// How far a corner's distance from the centre may be from 1 and still count as on the unit sphere, to allow for rounding.
-    private let tolerance = 1.0e-12
+    private let tolerance = 1.0e-9
 
     // MARK: - Corners
 

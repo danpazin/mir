@@ -20,7 +20,7 @@ struct GlobeTests {
     /// The WGS84 polar radius in metres, typed in from the published standard rather than taken from `Globe`.
     private let publishedPolarRadius = 6_356_752.314245
 
-    /// How far the ellipsoid's equation may be from 1 and still count as on the surface, to allow for rounding.
+    /// How far the ellipsoid's equation may be from 1 and still count as on the surface: tight enough to catch a typo in the WGS84 numbers, loose enough for rounding.
     private let tolerance = 1.0e-12
 
     // MARK: - Shape
