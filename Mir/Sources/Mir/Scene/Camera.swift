@@ -33,7 +33,7 @@ struct Camera {
     /// The latitude and longitude the camera looks from, toward the world's centre, in degrees, with north and east positive.
     var coordinate: CLLocationCoordinate2D
     
-    /// How far the camera is from the world's centre, in world units.
+    /// How far the camera is from the world's centre, in metres.
     var distance: Double
     
     // MARK: - Lens

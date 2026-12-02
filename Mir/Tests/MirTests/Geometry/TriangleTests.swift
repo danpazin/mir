@@ -1,0 +1,30 @@
+// TriangleTests.swift
+// Mir
+//
+// SPDX-License-Identifier: Apache-2.0
+// Copyright © 2026 Daniil Pazin. All rights reserved.
+//
+
+import Testing
+@testable import Mir
+
+/// Checks that multiplying a triangle by a vector scales its corners.
+struct TriangleTests {
+
+    // MARK: - Scaling
+
+    /// Checks that each corner's x, y and z are multiplied by the x, y and z of the factor.
+    @Test func multiply_byVector_scalesEachCoordinate() {
+        let sut = Triangle(vertices: [
+            SIMD3<Double>(x: 1.0, y: 2.0, z: 3.0),
+            SIMD3<Double>(x: 4.0, y: 5.0, z: 6.0),
+            SIMD3<Double>(x: 7.0, y: 8.0, z: 9.0),
+        ])
+
+        let scaled = sut * SIMD3<Double>(x: 2.0, y: 3.0, z: 4.0)
+
+        #expect(scaled.vertices[0] == SIMD3<Double>(x: 2.0, y: 6.0, z: 12.0))
+        #expect(scaled.vertices[1] == SIMD3<Double>(x: 8.0, y: 15.0, z: 24.0))
+        #expect(scaled.vertices[2] == SIMD3<Double>(x: 14.0, y: 24.0, z: 36.0))
+    }
+}

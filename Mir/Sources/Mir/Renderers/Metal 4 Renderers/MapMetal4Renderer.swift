@@ -25,7 +25,7 @@ final class MapMetal4Renderer: Renderer {
     var residencySet: MTLResidencySet?
     /// A shared buffer that holds the per-frame uniform data (matrices) for the vertex shader.
     let uniformBuffer: MTLBuffer?
-    /// A shared buffer that holds the vertex data for all globe patches, structured as a flat array of float3 positions.
+    /// A shared buffer that holds the corners of all the globe's triangles as a flat array of float3 positions, filled once.
     let globeBuffer: MTLBuffer?
     /// The camera and the globe to draw.
     var scene = Scene()
@@ -45,7 +45,8 @@ final class MapMetal4Renderer: Renderer {
         commandBuffer = device.makeCommandBuffer()
         commandAllocator = device.makeCommandAllocator()
         uniformBuffer = device.makeBuffer(length: MemoryLayout<Uniforms>.stride, options: .storageModeShared)
-        globeBuffer = device.makeBuffer(length: MemoryLayout<InlineArray<3, SIMD3<Float>>>.stride * scene.globe.patches.count)
+        let globeVertices = scene.globe.makeVertices()
+        globeBuffer = device.makeBuffer(bytes: globeVertices, length: MemoryLayout<SIMD3<Float>>.stride * globeVertices.count, options: .storageModeShared)
         argumentTable = try makeArgumentTable()
         residencySet = try makeResidencySet()
         setUpResidency()
@@ -53,7 +54,7 @@ final class MapMetal4Renderer: Renderer {
 
     // MARK: - Renderer
 
-    /// Copies the uniforms and the globe's vertices to the GPU, draws every triangle in one draw call, and presents the frame.
+    /// Copies the uniforms to the GPU, draws every triangle of the globe in one draw call, and presents the frame.
     func renderFrame(to view: MTKView) {
         guard
             let commandBuffer,
@@ -76,21 +77,10 @@ final class MapMetal4Renderer: Renderer {
         renderEncoder.setCullMode(.back)
         let uniforms = Uniforms(camera: scene.camera, drawableSize: view.drawableSize)
         uniformBuffer.contents().storeBytes(of: uniforms, as: Uniforms.self)
-        // Flatten patch vertices into contiguous GPU input expected by `vertexShader`.
-        var vertices: [SIMD3<Float>] = []
-        vertices.reserveCapacity(scene.globe.patches.count * 3)
-        for i in scene.globe.patches.indices {
-            for j in scene.globe.patches[i].vertices.indices {
-                vertices.append(scene.globe.patches[i].vertices[j])
-            }
-        }
-        vertices.withUnsafeBytes { ptr in
-            globeBuffer.contents().copyMemory(from: ptr.baseAddress!, byteCount: ptr.count)
-        }
         argumentTable.setAddress(globeBuffer.gpuAddress, index: 0)
         argumentTable.setAddress(uniformBuffer.gpuAddress, index: 1)
         renderEncoder.setArgumentTable(argumentTable, stages: .vertex)
-        renderEncoder.drawPrimitives(primitiveType: .triangle, vertexStart: 0, vertexCount: vertices.count)
+        renderEncoder.drawPrimitives(primitiveType: .triangle, vertexStart: 0, vertexCount: globeBuffer.length / MemoryLayout<SIMD3<Float>>.stride)
         renderEncoder.endEncoding()
         commandBuffer.endCommandBuffer()
         commandQueue.waitForDrawable(drawable)
