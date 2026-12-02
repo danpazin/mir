@@ -31,7 +31,7 @@ final class MapMetalRenderer: Renderer {
         self.device = device
         commandQueue = device.makeCommandQueue()
         let globeVertices = scene.globe.makeVertices()
-        globeBuffer = device.makeBuffer(bytes: globeVertices, length: MemoryLayout<SIMD3<Float>>.stride * globeVertices.count, options: .storageModeShared)
+        globeBuffer = device.makeBuffer(bytes: globeVertices, length: MemoryLayout<SIMD3<Float>>.stride * globeVertices.count)
     }
     
     // MARK: - Renderer
