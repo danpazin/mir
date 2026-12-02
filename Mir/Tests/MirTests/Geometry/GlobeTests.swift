@@ -20,7 +20,7 @@ struct GlobeTests {
     /// The WGS84 polar radius in metres, typed in from the published standard rather than taken from `Globe`.
     private let publishedPolarRadius = 6_356_752.314245
 
-    /// How far the ellipsoid's equation may be from 1 and still count as on the surface: tight enough to catch a typo in the WGS84 numbers, loose enough for rounding.
+    /// How far an unscaled corner's distance from the centre may be from 1 and still count as on the surface: tight enough to catch a typo in the WGS84 numbers, loose enough for rounding.
     private let tolerance = 1.0e-12
 
     // MARK: - Shape
@@ -28,14 +28,13 @@ struct GlobeTests {
     /// Checks that every corner lies on the WGS84 ellipsoid, with the poles on the y axis.
     @Test func triangles_everyCorner_liesOnEllipsoid() {
         let sut = Globe()
-        let equatorial = publishedEquatorialRadius * publishedEquatorialRadius
-        let polar = publishedPolarRadius * publishedPolarRadius
+        let radii = SIMD3<Double>(x: publishedEquatorialRadius, y: publishedPolarRadius, z: publishedEquatorialRadius)
 
         for i in sut.triangles.indices {
             for j in sut.triangles[i].vertices.indices {
-                let corner = sut.triangles[i].vertices[j]
-                let ellipsoid = (corner.x * corner.x + corner.z * corner.z) / equatorial + corner.y * corner.y / polar
-                #expect(abs(ellipsoid - 1.0) < tolerance)
+                // Dividing by the radii undoes the scaling, so a corner on the ellipsoid lands on the unit sphere.
+                let unscaled = sut.triangles[i].vertices[j] / radii
+                #expect(abs(simd_length(unscaled) - 1.0) < tolerance)
             }
         }
     }
