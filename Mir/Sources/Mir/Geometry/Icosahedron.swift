@@ -21,9 +21,9 @@ struct Icosahedron {
     init() {
         let ϕ = (1.0 + sqrt(5.0)) / 2.0
         let vertices: InlineArray<12, SIMD3<Double>> = [
-            simd_normalize([-1.0,   ϕ,   0.0]), simd_normalize([ 1.0,   ϕ,   0.0]), simd_normalize([-1.0,  -ϕ,   0.0]), simd_normalize([ 1.0,  -ϕ,   0.0]),
-            simd_normalize([ 0.0, -1.0,   ϕ ]), simd_normalize([ 0.0,  1.0,   ϕ ]), simd_normalize([ 0.0, -1.0,  -ϕ ]), simd_normalize([ 0.0,  1.0,  -ϕ ]),
-            simd_normalize([  ϕ,   0.0, -1.0]), simd_normalize([  ϕ,   0.0,  1.0]), simd_normalize([ -ϕ,   0.0, -1.0]), simd_normalize([ -ϕ,   0.0,  1.0])
+            simd_normalize([-1.0,   ϕ,   0.0]), simd_normalize([1.0,  ϕ,  0.0]), simd_normalize([-1.0,  -ϕ,   0.0]), simd_normalize([1.0, -ϕ,  0.0]),
+            simd_normalize([ 0.0, -1.0,   ϕ ]), simd_normalize([0.0, 1.0,  ϕ ]), simd_normalize([ 0.0, -1.0,  -ϕ ]), simd_normalize([0.0, 1.0, -ϕ ]),
+            simd_normalize([  ϕ,   0.0, -1.0]), simd_normalize([ ϕ,  0.0, 1.0]), simd_normalize([ -ϕ,   0.0, -1.0]), simd_normalize([-ϕ,  0.0, 1.0])
         ]
         triangles = [
             Triangle(vertices: [vertices[0], vertices[11], vertices[5]]),
