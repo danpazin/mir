@@ -10,7 +10,7 @@ import MirSharedTypes
 
 /// Draws the map with the classic Metal API, for GPUs and simulators without Metal 4.
 final class MapMetalRenderer: Renderer {
-    
+
     // MARK: - Properties
 
     /// The GPU the renderer draws with.
@@ -25,7 +25,7 @@ final class MapMetalRenderer: Renderer {
     private let globeBuffer: MTLBuffer?
 
     // MARK: - Initializers
-    
+
     /// Creates a renderer that draws with the given GPU.
     init(device: MTLDevice) {
         self.device = device
@@ -33,9 +33,9 @@ final class MapMetalRenderer: Renderer {
         let globeVertices = scene.globe.makeVertices()
         globeBuffer = device.makeBuffer(bytes: globeVertices, length: MemoryLayout<SIMD3<Float>>.stride * globeVertices.count)
     }
-    
+
     // MARK: - Renderer
-    
+
     /// Draws the globe into the view's next drawable in one draw call, and presents it.
     func renderFrame(to view: MTKView) {
         guard
