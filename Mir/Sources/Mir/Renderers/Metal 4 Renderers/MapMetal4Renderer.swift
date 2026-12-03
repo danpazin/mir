@@ -25,7 +25,7 @@ final class MapMetal4Renderer: Renderer {
     var residencySet: MTLResidencySet?
     /// A shared buffer that holds the per-frame uniform data (matrices) for the vertex shader.
     let uniformBuffer: MTLBuffer?
-    /// A shared buffer that holds the corners of all the globe's triangles as a flat array of float3 positions, filled once.
+    /// A shared buffer that holds the vertices of all the globe's triangles as a flat array of float3 positions, filled once.
     let globeBuffer: MTLBuffer?
     /// The camera and the globe to draw.
     var scene = Scene()

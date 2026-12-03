@@ -21,7 +21,7 @@ final class MapMetalRenderer: Renderer {
     var scene = Scene()
     /// The queue that sends each frame's commands to the GPU.
     private let commandQueue: MTLCommandQueue?
-    /// A buffer that holds the corners of all the globe's triangles as a flat array of float3 positions, filled once.
+    /// A buffer that holds the vertices of all the globe's triangles as a flat array of float3 positions, filled once.
     private let globeBuffer: MTLBuffer?
 
     // MARK: - Initializers

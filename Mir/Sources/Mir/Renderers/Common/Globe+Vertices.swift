@@ -7,7 +7,7 @@
 
 extension Globe {
 
-    /// Makes the corners of every triangle, three per triangle in order, in the single precision the GPU uses.
+    /// Makes the vertices of every triangle, three per triangle in order, in the single precision the GPU uses.
     func makeVertices() -> [SIMD3<Float>] {
         var vertices: [SIMD3<Float>] = []
         vertices.reserveCapacity(triangles.count * 3)

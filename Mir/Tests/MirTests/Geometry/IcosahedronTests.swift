@@ -14,13 +14,13 @@ struct IcosahedronTests {
 
     // MARK: - Properties
 
-    /// How far a corner's distance from the centre may be from 1 and still count as on the unit sphere, to allow for rounding.
+    /// How far a vertex's distance from the centre may be from 1 and still count as on the unit sphere, to allow for rounding.
     private let tolerance = 1.0e-9
 
-    // MARK: - Corners
+    // MARK: - Vertices
 
-    /// Checks that every corner of every triangle is on the unit sphere.
-    @Test func triangles_everyCorner_isOnUnitSphere() {
+    /// Checks that every vertex of every triangle is on the unit sphere.
+    @Test func triangles_everyVertex_isOnUnitSphere() {
         let sut = Icosahedron()
 
         for i in sut.triangles.indices {

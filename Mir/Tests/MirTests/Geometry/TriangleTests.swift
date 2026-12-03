@@ -8,12 +8,12 @@
 import Testing
 @testable import Mir
 
-/// Checks that multiplying a triangle by a vector scales its corners.
+/// Checks that multiplying a triangle by a vector scales its vertices.
 struct TriangleTests {
 
     // MARK: - Scaling
 
-    /// Checks that each corner's x, y and z are multiplied by the x, y and z of the factor.
+    /// Checks that each vertex's x, y and z are multiplied by the x, y and z of the factor.
     @Test func multiply_byVector_scalesEachCoordinate() {
         let sut = Triangle(vertices: [
             SIMD3<Double>(x: 1.0, y: 2.0, z: 3.0),

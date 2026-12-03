@@ -7,12 +7,12 @@
 
 import simd
 
-/// The 20-sided shape the globe starts from: 12 corners on the unit sphere and 20 triangles between them.
+/// The 20-sided shape the globe starts from: 12 vertices on the unit sphere and 20 triangles between them.
 struct Icosahedron {
     
     // MARK: - Properties
     
-    /// The 20 triangles, with their corners on the unit sphere.
+    /// The 20 triangles, with their vertices on the unit sphere.
     let triangles: InlineArray<20, Triangle>
     
     // MARK: - Initializers
