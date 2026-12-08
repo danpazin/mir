@@ -11,9 +11,9 @@ extension Globe {
     func makeVertices() -> [SIMD3<Float>] {
         var vertices: [SIMD3<Float>] = []
         vertices.reserveCapacity(triangles.count * 3)
-        for i in triangles.indices {
-            for j in triangles[i].vertices.indices {
-                vertices.append(SIMD3<Float>(triangles[i].vertices[j]))
+        for triangle in triangles {
+            for vertex in triangle.vertices {
+                vertices.append(SIMD3<Float>(vertex))
             }
         }
         return vertices
