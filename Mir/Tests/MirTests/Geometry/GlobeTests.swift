@@ -34,7 +34,7 @@ struct GlobeTests {
             for vertex in triangle.vertices {
                 // Dividing by the radii undoes the scaling, so a vertex on the ellipsoid lands on the unit sphere.
                 let unscaled = vertex / radii
-                #expect(abs(simd_length(unscaled) - 1.0) < tolerance)
+                #expect(abs(length(unscaled) - 1.0) < tolerance)
             }
         }
     }
@@ -47,9 +47,9 @@ struct GlobeTests {
 
         for triangle in sut.triangles {
             let vertices = triangle.vertices
-            let normal = simd_cross(vertices[1] - vertices[0], vertices[2] - vertices[0])
+            let normal = cross(vertices[1] - vertices[0], vertices[2] - vertices[0])
             let centre = (vertices[0] + vertices[1] + vertices[2]) / 3.0
-            #expect(simd_dot(normal, centre) > 0.0)
+            #expect(dot(normal, centre) > 0.0)
         }
     }
 }

@@ -25,7 +25,7 @@ struct IcosahedronTests {
 
         for triangle in sut.triangles {
             for vertex in triangle.vertices {
-                #expect(abs(simd_length(vertex) - 1.0) < tolerance)
+                #expect(abs(length(vertex) - 1.0) < tolerance)
             }
         }
     }
