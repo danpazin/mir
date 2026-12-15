@@ -26,11 +26,22 @@ struct Icosphere {
             (0...Self.maximumSubdivisionLevel).contains(subdivisionLevel),
             "The subdivision level must be between 0 and \(Self.maximumSubdivisionLevel)."
         )
-        var triangles = Icosahedron().triangles
+        var triangles = Self.makeIcosahedronTriangles()
         for _ in 0..<subdivisionLevel {
             triangles = Self.geodesicSubdivision(of: triangles)
         }
         self.triangles = triangles
+    }
+
+    // MARK: - Starting Shape
+
+    /// The icosahedron's 20 triangles, as the array that subdivision starts from.
+    private static func makeIcosahedronTriangles() -> [Triangle] {
+        var triangles: [Triangle] = []
+        for triangle in Icosahedron().triangles {
+            triangles.append(triangle)
+        }
+        return triangles
     }
 
     // MARK: - Subdivision
