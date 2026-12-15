@@ -13,7 +13,7 @@ struct Icosahedron {
     // MARK: - Properties
 
     /// The 20 triangles, with their vertices on the unit sphere.
-    let triangles: InlineArray<20, Triangle>
+    let triangles: [Triangle]
 
     // MARK: - Initializers
 
