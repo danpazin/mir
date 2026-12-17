@@ -30,11 +30,11 @@ struct GlobeTests {
         let sut = Globe()
         let radii = SIMD3<Double>(x: publishedEquatorialRadius, y: publishedPolarRadius, z: publishedEquatorialRadius)
 
-        for i in sut.triangles.indices {
-            for j in sut.triangles[i].vertices.indices {
+        for triangle in sut.triangles {
+            for vertex in triangle.vertices {
                 // Dividing by the radii undoes the scaling, so a vertex on the ellipsoid lands on the unit sphere.
-                let unscaled = sut.triangles[i].vertices[j] / radii
-                #expect(abs(simd_length(unscaled) - 1.0) < tolerance)
+                let unscaled = vertex / radii
+                #expect(abs(length(unscaled) - 1.0) < tolerance)
             }
         }
     }
@@ -45,11 +45,11 @@ struct GlobeTests {
     @Test func triangles_everyTriangle_facesOutward() {
         let sut = Globe()
 
-        for i in sut.triangles.indices {
-            let vertices = sut.triangles[i].vertices
-            let normal = simd_cross(vertices[1] - vertices[0], vertices[2] - vertices[0])
+        for triangle in sut.triangles {
+            let vertices = triangle.vertices
+            let normal = cross(vertices[1] - vertices[0], vertices[2] - vertices[0])
             let centre = (vertices[0] + vertices[1] + vertices[2]) / 3.0
-            #expect(simd_dot(normal, centre) > 0.0)
+            #expect(dot(normal, centre) > 0.0)
         }
     }
 }

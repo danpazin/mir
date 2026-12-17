@@ -31,7 +31,7 @@ struct SIMDTransformsTests {
     ])
     func rotationAroundX_quarterTurn_followsRightHandRule(point: SIMD4<Double>, expected: SIMD4<Double>) {
         let sut = double4x4.rotationAroundX(quarterTurn)
-        #expect(simd_distance(sut * point, expected) < tolerance)
+        #expect(distance(sut * point, expected) < tolerance)
     }
 
     /// Checks that turning around x by no angle leaves every point where it is.
@@ -50,7 +50,7 @@ struct SIMDTransformsTests {
     ])
     func rotationAroundY_quarterTurn_followsRightHandRule(point: SIMD4<Double>, expected: SIMD4<Double>) {
         let sut = double4x4.rotationAroundY(quarterTurn)
-        #expect(simd_distance(sut * point, expected) < tolerance)
+        #expect(distance(sut * point, expected) < tolerance)
     }
 
     /// Checks that turning around y by no angle leaves every point where it is.

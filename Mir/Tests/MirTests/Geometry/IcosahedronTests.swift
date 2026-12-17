@@ -23,9 +23,9 @@ struct IcosahedronTests {
     @Test func triangles_everyVertex_isOnUnitSphere() {
         let sut = Icosahedron()
 
-        for i in sut.triangles.indices {
-            for j in sut.triangles[i].vertices.indices {
-                #expect(abs(simd_length(sut.triangles[i].vertices[j]) - 1.0) < tolerance)
+        for triangle in sut.triangles {
+            for vertex in triangle.vertices {
+                #expect(abs(length(vertex) - 1.0) < tolerance)
             }
         }
     }
