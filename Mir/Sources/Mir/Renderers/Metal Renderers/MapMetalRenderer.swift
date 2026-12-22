@@ -42,21 +42,32 @@ final class MapMetalRenderer: Renderer {
             let commandBuffer = commandQueue?.makeCommandBuffer(),
             let renderPassDescriptor = view.currentRenderPassDescriptor,
             let renderEncoder = commandBuffer.makeRenderCommandEncoder(descriptor: renderPassDescriptor),
-            let renderPipelineState,
-            let globeBuffer,
             let drawable = view.currentDrawable
+        else {
+            return
+        }
+        drawGlobe(with: renderEncoder, drawableSize: view.drawableSize)
+        renderEncoder.endEncoding()
+        commandBuffer.present(drawable)
+        commandBuffer.commit()
+    }
+
+    // MARK: - Drawing
+
+    /// Draws the globe in one draw call, into the texture the encoder was made for.
+    private func drawGlobe(with renderEncoder: MTLRenderCommandEncoder, drawableSize: CGSize) {
+        guard
+            let renderPipelineState,
+            let globeBuffer
         else {
             return
         }
         renderEncoder.setRenderPipelineState(renderPipelineState)
         renderEncoder.setFrontFacing(.counterClockwise)
         renderEncoder.setCullMode(.back)
-        var uniforms = Uniforms(camera: scene.camera, drawableSize: view.drawableSize)
+        var uniforms = Uniforms(camera: scene.camera, drawableSize: drawableSize)
         renderEncoder.setVertexBytes(&uniforms, length: MemoryLayout<Uniforms>.stride, index: 1)
         renderEncoder.setVertexBuffer(globeBuffer, offset: 0, index: 0)
         renderEncoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: globeBuffer.length / MemoryLayout<SIMD3<Float>>.stride)
-        renderEncoder.endEncoding()
-        commandBuffer.present(drawable)
-        commandBuffer.commit()
     }
 }
